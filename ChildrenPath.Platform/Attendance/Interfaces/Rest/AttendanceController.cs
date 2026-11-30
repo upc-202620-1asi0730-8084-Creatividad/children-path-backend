@@ -12,7 +12,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace ChildrenPath.Platform.Attendance.Interfaces.Rest;
 
 [ApiController]
-[Route("api/v1/[controller]")]
+[Route("api/v1")]
 public class AttendanceController(
     IAttendanceQueryService attendanceQueryService,
     IAttendanceCommandService attendanceCommandService,
@@ -99,7 +99,7 @@ public class AttendanceController(
             Ok(AttendanceResourceFromEntityAssembler.ToResourceFromEntity(updated)));
     }
 
-    [HttpGet("dashboard")]
+    [HttpGet("attendanceDashboard")]
     [EndpointSummary("get attendance dashboard for frontend")]
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(AttendanceDashboardResource))]
     public async Task<IActionResult> GetDashboard(CancellationToken cancellationToken)
@@ -111,7 +111,7 @@ public class AttendanceController(
             snapshot => Ok(AttendanceDashboardAssembler.ToDashboardResource(snapshot)));
     }
 
-    [HttpGet("records")]
+    [HttpGet("attendanceRecords")]
     [EndpointSummary("get attendance records for frontend")]
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(IEnumerable<AttendanceDashboardRecordResource>))]
     public async Task<IActionResult> GetFrontendRecords(CancellationToken cancellationToken)
@@ -120,7 +120,7 @@ public class AttendanceController(
         return Ok(attendances.Select(AttendanceDashboardAssembler.ToDashboardRecordResource));
     }
 
-    [HttpPut("records/{id}")]
+    [HttpPut("attendanceRecords/{id}")]
     [EndpointSummary("update an attendance record from frontend")]
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(AttendanceDashboardRecordResource))]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]

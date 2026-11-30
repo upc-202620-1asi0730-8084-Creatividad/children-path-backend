@@ -31,6 +31,8 @@ using ChildrenPath.Platform.Tracking.Domain.Model.Aggregate;
 using ChildrenPath.Platform.Tracking.Domain.Model.Entities;
 using ChildrenPath.Platform.Tracking.Domain.Model.ValueObjects;
 using Microsoft.EntityFrameworkCore;
+using AttendanceEntity = ChildrenPath.Platform.Attendance.Domain.Model.Aggregate.Attendance;
+
 
 namespace ChildrenPath.Platform.Shared.Infrastructure;
 
@@ -48,6 +50,7 @@ public static class SeedData
         await SeedTrackingAsync(db);
         await SeedAssignmentsAsync(db);
         await SeedAnalyticsAsync(db);
+        await SeedAttendanceAsync(db);
     }
 
     // ==========================================
@@ -1100,6 +1103,42 @@ private static async Task SeedAnalyticsAsync(AppDbContext db)
         incidentReport, 
         journeyReport);
 
+    await db.SaveChangesAsync();
+}
+
+private static async Task SeedAttendanceAsync(AppDbContext db)
+{
+    if (await db.Attendances.AnyAsync()) return;
+
+    var records = new List<AttendanceEntity>
+    {
+        new(1, 1, "ST-001", "María Vega", "4th Grade", "María López",
+            "Miraflores School Route", "KW-204", "Carlos Pérez",
+            "Calle Pino 42", "Colegio San Agustín", "07:15"),
+            
+        new(2, 1, "ST-002", "Diego Ruiz", "5th Grade", "Juan Ruiz",
+            "San Isidro Morning Route", "KW-118", "María Gómez",
+            "Av. Robles 115", "Colegio Reina de los Ángeles", "07:25"),
+            
+        new(3, 2, "ST-003", "Valeria Cruz", "1st Secondary", "Elena Cruz",
+            "Surco Pickup Route", "KW-076", "Luis Torres",
+            "Javier Prado checkpoint", "Colegio Markham", "07:40"),
+            
+        new(4, 2, "ST-004", "Mateo Lara", "2nd Grade", "Rosa Lara",
+            "Miraflores School Route", "KW-204", "Carlos Pérez",
+            "Plaza Norte", "Colegio San Agustín", "07:20"),
+            
+        new(5, 3, "ST-005", "Ana Méndez", "4th Grade", "Carlos Méndez",
+            "San Isidro Morning Route", "KW-118", "María Gómez",
+            "Col. Las Flores", "Colegio Reina de los Ángeles", "07:25"),
+    };
+
+    records[0].MarkDropOff(); 
+    records[1].MarkDropOff();
+    records[2].MarkBoarding("Javier Prado check.");
+    records[4].MarkAbsent("Guardian notified about absence.", false);
+
+    db.Attendances.AddRange(records);
     await db.SaveChangesAsync();
 }
     

@@ -5,31 +5,25 @@ namespace ChildrenPath.Platform.Attendance.Domain.Model.Aggregate;
 
 public partial class Attendance
 {
-    /// <summary>Gets the boarding record associated with this attendance, if boarded.</summary>
     public BoardingRecord? BoardingRecord { get; private set; }
-
-    /// <summary>Gets the absence record associated with this attendance, if absent.</summary>
     public AbsenceRecord? AbsenceRecord { get; private set; }
 
-    /// <summary>
-    ///     Marks the student as waiting for pickup and clears any previous drop-off timestamp.
-    /// </summary>
     public void MarkWaiting()
     {
         Status = AttendanceStatus.Waiting;
         DroppedOffAt = null;
+        Reliability = 50;
+        Notes = $"Student is waiting at {PickupPoint}.";
         Timestamp = DateTime.UtcNow;
     }
 
-    /// <summary>
-    ///     Marks the student as boarded and creates or updates the associated boarding record.
-    /// </summary>
-    /// <param name="location">The pickup location where the student boarded.</param>
     public void MarkBoarding(string location)
     {
         Status = AttendanceStatus.Boarded;
         DroppedOffAt = null;
-
+        Reliability = Math.Max(Reliability, 85);
+        Notes = $"{StudentName} boarded vehicle {VehiclePlate}.";
+        
         if (BoardingRecord is null)
             BoardingRecord = new BoardingRecord(location);
         else
@@ -38,26 +32,22 @@ public partial class Attendance
         Timestamp = DateTime.UtcNow;
     }
 
-    /// <summary>
-    ///     Marks the student as dropped off at the destination and records the drop-off timestamp.
-    /// </summary>
     public void MarkDropOff()
     {
         Status = AttendanceStatus.DroppedOff;
         DroppedOffAt = DateTime.UtcNow;
+        Reliability = 100;
+        Notes = $"{StudentName} arrived at {School}.";
         Timestamp = DateTime.UtcNow;
     }
 
-    /// <summary>
-    ///     Marks the student as absent and creates or updates the associated absence record.
-    /// </summary>
-    /// <param name="reason">The reason explaining the absence.</param>
-    /// <param name="justified">Indicates whether the absence is justified.</param>
     public void MarkAbsent(string reason, bool justified)
     {
         Status = AttendanceStatus.Absent;
         DroppedOffAt = null;
-
+        Reliability = 0;
+        Notes = reason;
+        
         if (AbsenceRecord is null)
             AbsenceRecord = new AbsenceRecord(reason, justified);
         else
@@ -66,21 +56,18 @@ public partial class Attendance
         Timestamp = DateTime.UtcNow;
     }
 
-    /// <summary>
-    ///     Marks the student as late for boarding.
-    /// </summary>
-    public void MarkLate()
-    {
-        Status = AttendanceStatus.Late;
-        Timestamp = DateTime.UtcNow;
-    }
-
-    /// <summary>
-    ///     Marks the attendance entry as pending manual confirmation.
-    /// </summary>
     public void MarkPendingConfirmation()
     {
         Status = AttendanceStatus.PendingConfirmation;
+        Notes = $"{StudentName} needs attendance confirmation before route closure.";
+        Timestamp = DateTime.UtcNow;
+    }
+    public void MarkLate()
+    {
+        Status = AttendanceStatus.Late;
+        DroppedOffAt = null;
+        Reliability = 70;
+        Notes = $"{StudentName} boarded late.";
         Timestamp = DateTime.UtcNow;
     }
 }

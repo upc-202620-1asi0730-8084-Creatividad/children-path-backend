@@ -34,26 +34,24 @@ public static class AttendanceDashboardAssembler
 
     public static AttendanceDashboardRecordResource ToDashboardRecordResource(AttendanceEntity entity)
     {
-        var frontendStatus = MapFrontendStatus(entity.Status);
-
         return new AttendanceDashboardRecordResource(
             Id: $"ATT-{entity.Id:D3}",
-            StudentCode: $"ST-{entity.StudentId:D3}",
-            StudentName: $"Student #{entity.StudentId}",
-            Grade: "Assigned Grade",
-            RouteName: $"Trip #{entity.TripId} Route",
-            VehiclePlate: "PENDING",
-            DriverName: "Assigned Driver",
-            PickupPoint: entity.BoardingRecord?.Location ?? "Assigned Pickup Point",
-            School: "Assigned School",
-            EstimatedArrival: "07:30",
+            StudentCode: entity.StudentCode,
+            StudentName: entity.StudentName,
+            Grade: entity.Grade,
+            RouteName: entity.RouteName,
+            VehiclePlate: entity.VehiclePlate,
+            DriverName: entity.DriverName,
+            PickupPoint: entity.PickupPoint,
+            School: entity.School,
+            EstimatedArrival: entity.EstimatedArrival,
             CheckInTime: entity.BoardingRecord?.BoardedAt.ToString("HH:mm"),
             DropOffTime: entity.DroppedOffAt?.ToString("HH:mm"),
-            Status: frontendStatus,
-            Reliability: MapReliability(entity.Status),
+            Status: MapFrontendStatus(entity.Status),
+            Reliability: entity.Reliability,
             LastEvent: MapActivityTitle(entity.Status),
-            Notes: MapNotes(entity),
-            GuardianName: "Registered Guardian");
+            Notes: entity.Notes,
+            GuardianName: entity.GuardianName);
     }
 
     private static string MapFrontendStatus(AttendanceStatus status) => status switch
@@ -66,15 +64,6 @@ public static class AttendanceDashboardAssembler
         _ => "waiting"
     };
 
-    private static int MapReliability(AttendanceStatus status) => status switch
-    {
-        AttendanceStatus.DroppedOff => 100,
-        AttendanceStatus.Boarded => 85,
-        AttendanceStatus.Late => 70,
-        AttendanceStatus.Absent => 0,
-        _ => 50
-    };
-
     private static string MapActivityTitle(AttendanceStatus status) => status switch
     {
         AttendanceStatus.Waiting => "Student marked as waiting",
@@ -85,15 +74,4 @@ public static class AttendanceDashboardAssembler
         AttendanceStatus.PendingConfirmation => "Attendance review requested",
         _ => "Attendance updated"
     };
-
-    private static string MapNotes(AttendanceEntity entity)
-    {
-        if (entity.Status == AttendanceStatus.Absent && entity.AbsenceRecord is not null)
-            return entity.AbsenceRecord.Reason;
-
-        if (entity.BoardingRecord is not null)
-            return $"Boarded at {entity.BoardingRecord.Location}.";
-
-        return "Awaiting status update.";
-    }
 }

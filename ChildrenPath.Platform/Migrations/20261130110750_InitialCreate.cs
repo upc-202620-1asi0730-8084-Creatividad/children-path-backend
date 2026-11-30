@@ -7,23 +7,13 @@ using MySql.EntityFrameworkCore.Metadata;
 namespace ChildrenPath.Platform.Migrations
 {
     /// <inheritdoc />
-    public partial class AddAlertsAndAnalyticsTables : Migration
+    public partial class InitialCreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropPrimaryKey(
-                name: "PK_Users",
-                table: "Users");
-
-            migrationBuilder.RenameTable(
-                name: "Users",
-                newName: "User");
-
-            migrationBuilder.AddPrimaryKey(
-                name: "PK_User",
-                table: "User",
-                column: "Id");
+            migrationBuilder.AlterDatabase()
+                .Annotation("MySQL:Charset", "utf8mb4");
 
             migrationBuilder.CreateTable(
                 name: "AlertRules",
@@ -31,7 +21,7 @@ namespace ChildrenPath.Platform.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
-                    Type = table.Column<string>(type: "longtext", nullable: false),
+                    Type = table.Column<int>(type: "int", nullable: false),
                     Enabled = table.Column<bool>(type: "tinyint(1)", nullable: false),
                     Threshold = table.Column<int>(type: "int", nullable: false)
                 },
@@ -48,11 +38,12 @@ namespace ChildrenPath.Platform.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
                     TripId = table.Column<int>(type: "int", nullable: false),
-                    Type = table.Column<string>(type: "longtext", nullable: false),
-                    Priority = table.Column<string>(type: "longtext", nullable: false),
-                    Message = table.Column<string>(type: "varchar(500)", maxLength: 500, nullable: false),
-                    CreatedAt = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    Status = table.Column<string>(type: "longtext", nullable: false),
+                    Type = table.Column<int>(type: "int", nullable: false),
+                    Priority = table.Column<int>(type: "int", nullable: false),
+                    Message = table.Column<string>(type: "longtext", nullable: false),
+                    CreatedAt = table.Column<DateTimeOffset>(type: "datetime", nullable: true),
+                    UpdatedAt = table.Column<DateTimeOffset>(type: "datetime", nullable: true),
+                    Status = table.Column<int>(type: "int", nullable: false),
                     IsRead = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
@@ -67,23 +58,23 @@ namespace ChildrenPath.Platform.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
-                    StudentCode = table.Column<string>(type: "longtext", nullable: false),
-                    StudentName = table.Column<string>(type: "longtext", nullable: false),
-                    Grade = table.Column<string>(type: "longtext", nullable: false),
-                    GuardianName = table.Column<string>(type: "longtext", nullable: false),
-                    RouteCode = table.Column<string>(type: "longtext", nullable: false),
-                    RouteName = table.Column<string>(type: "longtext", nullable: false),
-                    VehiclePlate = table.Column<string>(type: "longtext", nullable: false),
-                    DriverName = table.Column<string>(type: "longtext", nullable: false),
-                    Shift = table.Column<int>(type: "int", nullable: false),
-                    PickupPoint = table.Column<string>(type: "longtext", nullable: false),
-                    PickupWindow = table.Column<string>(type: "longtext", nullable: false),
+                    StudentCode = table.Column<string>(type: "varchar(30)", maxLength: 30, nullable: false),
+                    StudentName = table.Column<string>(type: "varchar(120)", maxLength: 120, nullable: false),
+                    Grade = table.Column<string>(type: "varchar(60)", maxLength: 60, nullable: false),
+                    GuardianName = table.Column<string>(type: "varchar(120)", maxLength: 120, nullable: false),
+                    RouteCode = table.Column<string>(type: "varchar(30)", maxLength: 30, nullable: false),
+                    RouteName = table.Column<string>(type: "varchar(120)", maxLength: 120, nullable: false),
+                    VehiclePlate = table.Column<string>(type: "varchar(30)", maxLength: 30, nullable: false),
+                    DriverName = table.Column<string>(type: "varchar(120)", maxLength: 120, nullable: false),
+                    Shift = table.Column<string>(type: "varchar(20)", maxLength: 20, nullable: false),
+                    PickupPoint = table.Column<string>(type: "varchar(150)", maxLength: 150, nullable: false),
+                    PickupWindow = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: false),
                     CapacityUsage = table.Column<int>(type: "int", nullable: false),
                     ValidationScore = table.Column<int>(type: "int", nullable: false),
-                    Validation = table.Column<int>(type: "int", nullable: false),
-                    Status = table.Column<int>(type: "int", nullable: false),
+                    Validation = table.Column<string>(type: "varchar(30)", maxLength: 30, nullable: false),
+                    Status = table.Column<string>(type: "varchar(20)", maxLength: 20, nullable: false),
                     LastUpdated = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    Notes = table.Column<string>(type: "longtext", nullable: false)
+                    Notes = table.Column<string>(type: "varchar(500)", maxLength: 500, nullable: false)
                 },
                 constraints: table =>
                 {
@@ -100,7 +91,20 @@ namespace ChildrenPath.Platform.Migrations
                     StudentId = table.Column<int>(type: "int", nullable: false),
                     TripId = table.Column<int>(type: "int", nullable: false),
                     Timestamp = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    Status = table.Column<int>(type: "int", nullable: false)
+                    DroppedOffAt = table.Column<DateTime>(type: "datetime(6)", nullable: true),
+                    Status = table.Column<string>(type: "varchar(30)", maxLength: 30, nullable: false),
+                    StudentCode = table.Column<string>(type: "varchar(30)", maxLength: 30, nullable: false),
+                    StudentName = table.Column<string>(type: "varchar(120)", maxLength: 120, nullable: false),
+                    Grade = table.Column<string>(type: "varchar(60)", maxLength: 60, nullable: false),
+                    GuardianName = table.Column<string>(type: "varchar(120)", maxLength: 120, nullable: false),
+                    RouteName = table.Column<string>(type: "varchar(120)", maxLength: 120, nullable: false),
+                    VehiclePlate = table.Column<string>(type: "varchar(30)", maxLength: 30, nullable: false),
+                    DriverName = table.Column<string>(type: "varchar(120)", maxLength: 120, nullable: false),
+                    PickupPoint = table.Column<string>(type: "varchar(250)", maxLength: 250, nullable: false),
+                    School = table.Column<string>(type: "varchar(120)", maxLength: 120, nullable: false),
+                    EstimatedArrival = table.Column<string>(type: "varchar(20)", maxLength: 20, nullable: false),
+                    Reliability = table.Column<int>(type: "int", nullable: false),
+                    Notes = table.Column<string>(type: "varchar(500)", maxLength: 500, nullable: false)
                 },
                 constraints: table =>
                 {
@@ -195,20 +199,49 @@ namespace ChildrenPath.Platform.Migrations
                 .Annotation("MySQL:Charset", "utf8mb4");
 
             migrationBuilder.CreateTable(
+                name: "DriverActivities",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    DriverId = table.Column<int>(type: "int", nullable: true),
+                    DriverName = table.Column<string>(type: "varchar(150)", maxLength: 150, nullable: false),
+                    OccurredAt = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    Title = table.Column<string>(type: "varchar(150)", maxLength: 150, nullable: false),
+                    Description = table.Column<string>(type: "varchar(500)", maxLength: 500, nullable: false),
+                    Status = table.Column<string>(type: "varchar(20)", maxLength: 20, nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_DriverActivities", x => x.Id);
+                })
+                .Annotation("MySQL:Charset", "utf8mb4");
+
+            migrationBuilder.CreateTable(
                 name: "Drivers",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
-                    Code = table.Column<string>(type: "longtext", nullable: false),
-                    FullName = table.Column<string>(type: "longtext", nullable: false),
-                    Phone = table.Column<string>(type: "longtext", nullable: false),
-                    Email = table.Column<string>(type: "longtext", nullable: false),
-                    LicenseNumber = table.Column<string>(type: "longtext", nullable: false),
-                    LicenseExpiry = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    Code = table.Column<string>(type: "varchar(20)", maxLength: 20, nullable: false),
+                    FullName = table.Column<string>(type: "varchar(150)", maxLength: 150, nullable: false),
+                    Phone = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: false),
+                    Email = table.Column<string>(type: "varchar(150)", maxLength: 150, nullable: false),
+                    LicenseNumber = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: false),
+                    LicenseClass = table.Column<string>(type: "varchar(30)", maxLength: 30, nullable: false),
+                    LicenseExpiry = table.Column<DateTime>(type: "datetime(6)", nullable: true),
                     Status = table.Column<int>(type: "int", nullable: false),
+                    PhotoInitials = table.Column<string>(type: "varchar(10)", maxLength: 10, nullable: false),
+                    AssignedVehicle = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: false),
+                    AssignedRoute = table.Column<string>(type: "varchar(150)", maxLength: 150, nullable: false),
+                    AvailabilityLabel = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false),
+                    TripsToday = table.Column<int>(type: "int", nullable: false),
+                    StudentsAssigned = table.Column<int>(type: "int", nullable: false),
                     SafetyScore = table.Column<int>(type: "int", nullable: false),
-                    PunctualityScore = table.Column<int>(type: "int", nullable: false)
+                    PunctualityScore = table.Column<int>(type: "int", nullable: false),
+                    LastCheckIn = table.Column<DateTime>(type: "datetime(6)", nullable: true),
+                    DocumentsValid = table.Column<bool>(type: "tinyint(1)", nullable: false),
+                    YearsOfExperience = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -222,11 +255,34 @@ namespace ChildrenPath.Platform.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
-                    Name = table.Column<string>(type: "longtext", nullable: false)
+                    Name = table.Column<string>(type: "varchar(150)", maxLength: 150, nullable: false),
+                    Description = table.Column<string>(type: "varchar(500)", maxLength: 500, nullable: false),
+                    CompanyId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Fleets", x => x.Id);
+                })
+                .Annotation("MySQL:Charset", "utf8mb4");
+
+            migrationBuilder.CreateTable(
+                name: "MaintenanceAlerts",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    VehicleCode = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: false),
+                    Plate = table.Column<string>(type: "varchar(20)", maxLength: 20, nullable: false),
+                    Title = table.Column<string>(type: "varchar(150)", maxLength: 150, nullable: false),
+                    DueDate = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: false),
+                    Priority = table.Column<string>(type: "varchar(30)", maxLength: 30, nullable: false),
+                    Description = table.Column<string>(type: "varchar(500)", maxLength: 500, nullable: false),
+                    VehicleId = table.Column<int>(type: "int", nullable: true),
+                    IsResolved = table.Column<bool>(type: "tinyint(1)", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_MaintenanceAlerts", x => x.Id);
                 })
                 .Annotation("MySQL:Charset", "utf8mb4");
 
@@ -236,8 +292,8 @@ namespace ChildrenPath.Platform.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
-                    Name = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false),
-                    Channel = table.Column<string>(type: "longtext", nullable: false),
+                    Name = table.Column<string>(type: "longtext", nullable: false),
+                    Channel = table.Column<int>(type: "int", nullable: false),
                     Content = table.Column<string>(type: "longtext", nullable: false)
                 },
                 constraints: table =>
@@ -252,10 +308,18 @@ namespace ChildrenPath.Platform.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
-                    Name = table.Column<string>(type: "longtext", nullable: false),
-                    Price = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
-                    Type = table.Column<int>(type: "int", nullable: false),
-                    IsActive = table.Column<bool>(type: "tinyint(1)", nullable: false)
+                    Code = table.Column<string>(type: "varchar(40)", maxLength: 40, nullable: false),
+                    Name = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false),
+                    Price = table.Column<decimal>(type: "decimal(10,2)", nullable: true),
+                    Currency = table.Column<string>(type: "varchar(10)", maxLength: 10, nullable: false),
+                    Interval = table.Column<string>(type: "varchar(20)", maxLength: 20, nullable: false),
+                    Type = table.Column<string>(type: "varchar(30)", maxLength: 30, nullable: false),
+                    VehicleLimit = table.Column<int>(type: "int", nullable: true),
+                    StudentLimit = table.Column<int>(type: "int", nullable: true),
+                    UserLimit = table.Column<int>(type: "int", nullable: true),
+                    IsFeatured = table.Column<bool>(type: "tinyint(1)", nullable: false),
+                    IsActive = table.Column<bool>(type: "tinyint(1)", nullable: false),
+                    FeaturesJson = table.Column<string>(type: "varchar(2000)", maxLength: 2000, nullable: false)
                 },
                 constraints: table =>
                 {
@@ -270,11 +334,13 @@ namespace ChildrenPath.Platform.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
                     UserId = table.Column<int>(type: "int", nullable: false),
-                    FirstName = table.Column<string>(type: "longtext", nullable: false),
-                    LastName = table.Column<string>(type: "longtext", nullable: false),
-                    Phone = table.Column<string>(type: "longtext", nullable: false),
-                    PhotoUrl = table.Column<string>(type: "longtext", nullable: false),
-                    Role = table.Column<int>(type: "int", nullable: false)
+                    FirstName = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false),
+                    LastName = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false),
+                    Phone = table.Column<string>(type: "varchar(20)", maxLength: 20, nullable: false),
+                    PhotoUrl = table.Column<string>(type: "varchar(500)", maxLength: 500, nullable: false),
+                    Role = table.Column<string>(type: "longtext", nullable: false),
+                    CreatedAt = table.Column<DateTimeOffset>(type: "datetime", nullable: true),
+                    UpdatedAt = table.Column<DateTimeOffset>(type: "datetime", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -288,8 +354,8 @@ namespace ChildrenPath.Platform.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
-                    Type = table.Column<string>(type: "longtext", nullable: false),
-                    Period = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false),
+                    Type = table.Column<int>(type: "int", nullable: false),
+                    Period = table.Column<string>(type: "longtext", nullable: false),
                     GeneratedAt = table.Column<DateTime>(type: "datetime(6)", nullable: false)
                 },
                 constraints: table =>
@@ -322,20 +388,48 @@ namespace ChildrenPath.Platform.Migrations
                 .Annotation("MySQL:Charset", "utf8mb4");
 
             migrationBuilder.CreateTable(
+                name: "StudentActivities",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    StudentId = table.Column<int>(type: "int", nullable: false),
+                    StudentCode = table.Column<string>(type: "varchar(20)", maxLength: 20, nullable: false),
+                    StudentName = table.Column<string>(type: "varchar(200)", maxLength: 200, nullable: false),
+                    OccurredAt = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    Title = table.Column<string>(type: "varchar(150)", maxLength: 150, nullable: false),
+                    Description = table.Column<string>(type: "varchar(500)", maxLength: 500, nullable: false),
+                    Status = table.Column<string>(type: "longtext", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_StudentActivities", x => x.Id);
+                })
+                .Annotation("MySQL:Charset", "utf8mb4");
+
+            migrationBuilder.CreateTable(
                 name: "Students",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
-                    Code = table.Column<string>(type: "longtext", nullable: false),
-                    FirstName = table.Column<string>(type: "longtext", nullable: false),
-                    LastName = table.Column<string>(type: "longtext", nullable: false),
+                    Code = table.Column<string>(type: "varchar(20)", maxLength: 20, nullable: false),
+                    FirstName = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false),
+                    LastName = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false),
                     BirthDate = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    Grade = table.Column<string>(type: "longtext", nullable: false),
-                    SchoolName = table.Column<string>(type: "longtext", nullable: false),
-                    RouteName = table.Column<string>(type: "longtext", nullable: true),
-                    AssignedVehicle = table.Column<string>(type: "longtext", nullable: true),
-                    Status = table.Column<string>(type: "longtext", nullable: false),
+                    Grade = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: false),
+                    SchoolName = table.Column<string>(type: "varchar(150)", maxLength: 150, nullable: false),
+                    RouteName = table.Column<string>(type: "varchar(150)", maxLength: 150, nullable: true),
+                    RouteCode = table.Column<string>(type: "varchar(30)", maxLength: 30, nullable: true),
+                    AssignedVehicle = table.Column<string>(type: "varchar(30)", maxLength: 30, nullable: true),
+                    AssignedDriver = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: true),
+                    DropOffPoint = table.Column<string>(type: "varchar(250)", maxLength: 250, nullable: true),
+                    PickupWindow = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: true),
+                    AuthorizationStatus = table.Column<string>(type: "varchar(20)", maxLength: 20, nullable: false),
+                    LastAttendanceStatus = table.Column<string>(type: "varchar(30)", maxLength: 30, nullable: false),
+                    EmergencyContact = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: true),
+                    Notes = table.Column<string>(type: "varchar(500)", maxLength: 500, nullable: true),
+                    Status = table.Column<string>(type: "varchar(20)", maxLength: 20, nullable: false),
                     AttendanceRate = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
@@ -354,7 +448,9 @@ namespace ChildrenPath.Platform.Migrations
                     VehicleId = table.Column<int>(type: "int", nullable: false),
                     StartedAt = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     EndedAt = table.Column<DateTime>(type: "datetime(6)", nullable: true),
-                    Status = table.Column<int>(type: "int", nullable: false)
+                    Status = table.Column<int>(type: "int", nullable: false),
+                    CreatedAt = table.Column<DateTimeOffset>(type: "datetime", nullable: true),
+                    UpdatedAt = table.Column<DateTimeOffset>(type: "datetime", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -368,22 +464,40 @@ namespace ChildrenPath.Platform.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
-                    Code = table.Column<string>(type: "longtext", nullable: false),
-                    RouteName = table.Column<string>(type: "longtext", nullable: false),
-                    VehiclePlate = table.Column<string>(type: "longtext", nullable: false),
-                    DriverName = table.Column<string>(type: "longtext", nullable: false),
-                    School = table.Column<string>(type: "longtext", nullable: false),
-                    District = table.Column<string>(type: "longtext", nullable: false),
+                    Code = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: false),
+                    RouteName = table.Column<string>(type: "varchar(150)", maxLength: 150, nullable: false),
+                    VehiclePlate = table.Column<string>(type: "varchar(20)", maxLength: 20, nullable: false),
+                    DriverName = table.Column<string>(type: "varchar(120)", maxLength: 120, nullable: false),
+                    School = table.Column<string>(type: "varchar(150)", maxLength: 150, nullable: false),
+                    District = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false),
                     Shift = table.Column<string>(type: "longtext", nullable: false),
-                    Status = table.Column<string>(type: "longtext", nullable: false),
+                    StartTime = table.Column<string>(type: "varchar(20)", maxLength: 20, nullable: false),
+                    EstimatedEndTime = table.Column<string>(type: "varchar(20)", maxLength: 20, nullable: false),
                     Capacity = table.Column<int>(type: "int", nullable: false),
                     Students = table.Column<int>(type: "int", nullable: false),
-                    StartTime = table.Column<string>(type: "longtext", nullable: false),
-                    EstimatedEndTime = table.Column<string>(type: "longtext", nullable: false)
+                    CreatedAt = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    Status = table.Column<string>(type: "longtext", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Trips", x => x.Id);
+                })
+                .Annotation("MySQL:Charset", "utf8mb4");
+
+            migrationBuilder.CreateTable(
+                name: "Users",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    Username = table.Column<string>(type: "longtext", nullable: false),
+                    PasswordHash = table.Column<string>(type: "longtext", nullable: false),
+                    CreatedAt = table.Column<DateTimeOffset>(type: "datetime", nullable: true),
+                    UpdatedAt = table.Column<DateTimeOffset>(type: "datetime", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Users", x => x.Id);
                 })
                 .Annotation("MySQL:Charset", "utf8mb4");
 
@@ -393,9 +507,9 @@ namespace ChildrenPath.Platform.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
-                    Channel = table.Column<string>(type: "longtext", nullable: false),
-                    Recipient = table.Column<string>(type: "varchar(200)", maxLength: 200, nullable: false),
-                    Status = table.Column<string>(type: "longtext", nullable: false),
+                    Channel = table.Column<int>(type: "int", nullable: false),
+                    Recipient = table.Column<string>(type: "longtext", nullable: false),
+                    Status = table.Column<int>(type: "int", nullable: false),
                     SentAt = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     AlertId = table.Column<int>(type: "int", nullable: false)
                 },
@@ -418,7 +532,7 @@ namespace ChildrenPath.Platform.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
                     AttendanceId = table.Column<int>(type: "int", nullable: false),
-                    Reason = table.Column<string>(type: "longtext", nullable: false),
+                    Reason = table.Column<string>(type: "varchar(500)", maxLength: 500, nullable: false),
                     Justified = table.Column<bool>(type: "tinyint(1)", nullable: false)
                 },
                 constraints: table =>
@@ -441,7 +555,7 @@ namespace ChildrenPath.Platform.Migrations
                         .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
                     AttendanceId = table.Column<int>(type: "int", nullable: false),
                     BoardedAt = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    Location = table.Column<string>(type: "longtext", nullable: false)
+                    Location = table.Column<string>(type: "varchar(250)", maxLength: 250, nullable: false)
                 },
                 constraints: table =>
                 {
@@ -485,7 +599,7 @@ namespace ChildrenPath.Platform.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
-                    DayOfWeek = table.Column<string>(type: "longtext", nullable: false),
+                    DayOfWeek = table.Column<string>(type: "varchar(20)", maxLength: 20, nullable: false),
                     StartTime = table.Column<TimeSpan>(type: "time(6)", nullable: false),
                     EndTime = table.Column<TimeSpan>(type: "time(6)", nullable: false),
                     DriverId = table.Column<int>(type: "int", nullable: false)
@@ -508,16 +622,24 @@ namespace ChildrenPath.Platform.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
-                    PlateNumber = table.Column<string>(type: "longtext", nullable: false),
-                    Brand = table.Column<string>(type: "longtext", nullable: false),
-                    Model = table.Column<string>(type: "longtext", nullable: false),
+                    Plate = table.Column<string>(type: "varchar(20)", maxLength: 20, nullable: false),
+                    Code = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: false),
+                    Brand = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false),
+                    Model = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false),
+                    Year = table.Column<int>(type: "int", nullable: false),
                     Capacity = table.Column<int>(type: "int", nullable: false),
-                    Status = table.Column<int>(type: "int", nullable: false),
-                    FleetId = table.Column<int>(type: "int", nullable: true),
-                    DriverId = table.Column<int>(type: "int", nullable: true),
-                    DriverName = table.Column<string>(type: "longtext", nullable: false),
-                    RouteName = table.Column<string>(type: "longtext", nullable: false),
-                    AssignedStudents = table.Column<int>(type: "int", nullable: false)
+                    AssignedStudents = table.Column<int>(type: "int", nullable: false),
+                    DriverName = table.Column<string>(type: "varchar(120)", maxLength: 120, nullable: false),
+                    RouteName = table.Column<string>(type: "varchar(150)", maxLength: 150, nullable: false),
+                    Status = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: false),
+                    EnergyType = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: false),
+                    OwnershipType = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: false),
+                    NextMaintenanceDate = table.Column<DateTime>(type: "datetime(6)", nullable: true),
+                    LastInspectionDate = table.Column<DateTime>(type: "datetime(6)", nullable: true),
+                    MileageKm = table.Column<int>(type: "int", nullable: false),
+                    AvailabilityScore = table.Column<int>(type: "int", nullable: false),
+                    DocumentsValid = table.Column<bool>(type: "tinyint(1)", nullable: false),
+                    FleetId = table.Column<int>(type: "int", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -541,7 +663,15 @@ namespace ChildrenPath.Platform.Migrations
                     PlanId = table.Column<int>(type: "int", nullable: false),
                     StartDate = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     EndDate = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    Status = table.Column<int>(type: "int", nullable: false)
+                    Status = table.Column<string>(type: "varchar(30)", maxLength: 30, nullable: false),
+                    ContractOwner = table.Column<string>(type: "varchar(120)", maxLength: 120, nullable: false),
+                    BillingEmail = table.Column<string>(type: "varchar(150)", maxLength: 150, nullable: false),
+                    RenewalMode = table.Column<string>(type: "varchar(30)", maxLength: 30, nullable: false),
+                    SupportContact = table.Column<string>(type: "varchar(150)", maxLength: 150, nullable: false),
+                    PlanScope = table.Column<string>(type: "varchar(300)", maxLength: 300, nullable: false),
+                    VehiclesUsed = table.Column<int>(type: "int", nullable: false),
+                    StudentsUsed = table.Column<int>(type: "int", nullable: false),
+                    UsersUsed = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -551,7 +681,7 @@ namespace ChildrenPath.Platform.Migrations
                         column: x => x.PlanId,
                         principalTable: "Plans",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 })
                 .Annotation("MySQL:Charset", "utf8mb4");
 
@@ -616,35 +746,14 @@ namespace ChildrenPath.Platform.Migrations
                 .Annotation("MySQL:Charset", "utf8mb4");
 
             migrationBuilder.CreateTable(
-                name: "Preferences",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false),
-                    Language = table.Column<string>(type: "longtext", nullable: false),
-                    Timezone = table.Column<string>(type: "longtext", nullable: false),
-                    NotificationsEnabled = table.Column<bool>(type: "tinyint(1)", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Preferences", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_Preferences_Profiles_Id",
-                        column: x => x.Id,
-                        principalTable: "Profiles",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                })
-                .Annotation("MySQL:Charset", "utf8mb4");
-
-            migrationBuilder.CreateTable(
                 name: "Kpis",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
                     ReportId = table.Column<int>(type: "int", nullable: false),
-                    Code = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: false),
-                    Description = table.Column<string>(type: "varchar(200)", maxLength: 200, nullable: false),
+                    Code = table.Column<string>(type: "longtext", nullable: false),
+                    Description = table.Column<string>(type: "longtext", nullable: false),
                     Target = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
                     Actual = table.Column<decimal>(type: "decimal(18,2)", nullable: false)
                 },
@@ -667,9 +776,9 @@ namespace ChildrenPath.Platform.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
                     ReportId = table.Column<int>(type: "int", nullable: false),
-                    Name = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false),
+                    Name = table.Column<string>(type: "longtext", nullable: false),
                     Value = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
-                    Unit = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: false)
+                    Unit = table.Column<string>(type: "longtext", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -689,9 +798,10 @@ namespace ChildrenPath.Platform.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
-                    FullName = table.Column<string>(type: "longtext", nullable: false),
-                    Phone = table.Column<string>(type: "longtext", nullable: false),
-                    Relationship = table.Column<string>(type: "longtext", nullable: false),
+                    FullName = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false),
+                    Phone = table.Column<string>(type: "varchar(50)", maxLength: 50, nullable: false),
+                    Email = table.Column<string>(type: "varchar(150)", maxLength: 150, nullable: true),
+                    Relationship = table.Column<string>(type: "varchar(40)", maxLength: 40, nullable: false),
                     StudentId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
@@ -712,8 +822,8 @@ namespace ChildrenPath.Platform.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
-                    Description = table.Column<string>(type: "longtext", nullable: false),
-                    Severity = table.Column<int>(type: "int", nullable: false),
+                    Description = table.Column<string>(type: "varchar(500)", maxLength: 500, nullable: false),
+                    Severity = table.Column<string>(type: "longtext", nullable: false),
                     CreatedAt = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     StudentId = table.Column<int>(type: "int", nullable: false)
                 },
@@ -735,7 +845,7 @@ namespace ChildrenPath.Platform.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
-                    Address = table.Column<string>(type: "longtext", nullable: false),
+                    Address = table.Column<string>(type: "varchar(250)", maxLength: 250, nullable: false),
                     Latitude = table.Column<double>(type: "double", nullable: false),
                     Longitude = table.Column<double>(type: "double", nullable: false),
                     StudentId = table.Column<int>(type: "int", nullable: false)
@@ -753,21 +863,21 @@ namespace ChildrenPath.Platform.Migrations
                 .Annotation("MySQL:Charset", "utf8mb4");
 
             migrationBuilder.CreateTable(
-                name: "ETAs",
+                name: "EtAs",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    TrackingSessionId = table.Column<int>(type: "int", nullable: false),
                     EstimatedArrival = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     MinutesRemaining = table.Column<int>(type: "int", nullable: false),
-                    StopId = table.Column<int>(type: "int", nullable: false),
-                    TrackingSessionId = table.Column<int>(type: "int", nullable: true)
+                    StopId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_ETAs", x => x.Id);
+                    table.PrimaryKey("PK_EtAs", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_ETAs_TrackingSessions_TrackingSessionId",
+                        name: "FK_EtAs_TrackingSessions_TrackingSessionId",
                         column: x => x.TrackingSessionId,
                         principalTable: "TrackingSessions",
                         principalColumn: "Id",
@@ -781,11 +891,11 @@ namespace ChildrenPath.Platform.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    TrackingSessionId = table.Column<int>(type: "int", nullable: false),
                     Latitude = table.Column<double>(type: "double", nullable: false),
                     Longitude = table.Column<double>(type: "double", nullable: false),
                     Timestamp = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    Speed = table.Column<double>(type: "double", nullable: false),
-                    TrackingSessionId = table.Column<int>(type: "int", nullable: true)
+                    Speed = table.Column<double>(type: "double", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -800,13 +910,60 @@ namespace ChildrenPath.Platform.Migrations
                 .Annotation("MySQL:Charset", "utf8mb4");
 
             migrationBuilder.CreateTable(
+                name: "RouteStops",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    TripId = table.Column<int>(type: "int", nullable: false),
+                    Name = table.Column<string>(type: "varchar(150)", maxLength: 150, nullable: false),
+                    Address = table.Column<string>(type: "varchar(250)", maxLength: 250, nullable: false),
+                    Order = table.Column<int>(type: "int", nullable: false),
+                    ScheduledTime = table.Column<string>(type: "varchar(20)", maxLength: 20, nullable: false),
+                    Status = table.Column<string>(type: "longtext", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_RouteStops", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_RouteStops_Trips_TripId",
+                        column: x => x.TripId,
+                        principalTable: "Trips",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                })
+                .Annotation("MySQL:Charset", "utf8mb4");
+
+            migrationBuilder.CreateTable(
+                name: "TripIncidentLogs",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    TripId = table.Column<int>(type: "int", nullable: false),
+                    Description = table.Column<string>(type: "varchar(500)", maxLength: 500, nullable: false),
+                    LoggedAt = table.Column<DateTime>(type: "datetime(6)", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_TripIncidentLogs", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_TripIncidentLogs_Trips_TripId",
+                        column: x => x.TripId,
+                        principalTable: "Trips",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                })
+                .Annotation("MySQL:Charset", "utf8mb4");
+
+            migrationBuilder.CreateTable(
                 name: "DeliveryLogs",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
                     NotificationId = table.Column<int>(type: "int", nullable: false),
-                    Response = table.Column<string>(type: "varchar(1000)", maxLength: 1000, nullable: false),
+                    Response = table.Column<string>(type: "longtext", nullable: false),
                     LoggedAt = table.Column<DateTime>(type: "datetime(6)", nullable: false)
                 },
                 constraints: table =>
@@ -827,9 +984,13 @@ namespace ChildrenPath.Platform.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
-                    Date = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    Description = table.Column<string>(type: "longtext", nullable: false),
-                    VehicleId = table.Column<int>(type: "int", nullable: false)
+                    VehicleId = table.Column<int>(type: "int", nullable: false),
+                    MaintenanceDate = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    MaintenanceType = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false),
+                    Description = table.Column<string>(type: "varchar(500)", maxLength: 500, nullable: false),
+                    Cost = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    PerformedBy = table.Column<string>(type: "varchar(150)", maxLength: 150, nullable: false),
+                    MileageAtService = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -849,9 +1010,11 @@ namespace ChildrenPath.Platform.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
-                    Type = table.Column<string>(type: "longtext", nullable: false),
-                    ExpiryDate = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    VehicleId = table.Column<int>(type: "int", nullable: false)
+                    VehicleId = table.Column<int>(type: "int", nullable: false),
+                    DocumentType = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false),
+                    DocumentNumber = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false),
+                    IssueDate = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    ExpiryDate = table.Column<DateTime>(type: "datetime(6)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -871,10 +1034,14 @@ namespace ChildrenPath.Platform.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
-                    InvoiceNumber = table.Column<string>(type: "longtext", nullable: false),
-                    Amount = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    InvoiceNumber = table.Column<string>(type: "varchar(40)", maxLength: 40, nullable: false),
+                    Description = table.Column<string>(type: "varchar(200)", maxLength: 200, nullable: false),
+                    Amount = table.Column<decimal>(type: "decimal(10,2)", nullable: false),
+                    Currency = table.Column<string>(type: "varchar(10)", maxLength: 10, nullable: false),
                     IssuedAt = table.Column<DateTime>(type: "datetime(6)", nullable: false),
-                    Status = table.Column<int>(type: "int", nullable: false),
+                    Status = table.Column<string>(type: "varchar(30)", maxLength: 30, nullable: false),
+                    PaymentMethodSummary = table.Column<string>(type: "varchar(100)", maxLength: 100, nullable: false),
+                    InvoiceUrl = table.Column<string>(type: "varchar(300)", maxLength: 300, nullable: false),
                     SubscriptionId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
@@ -890,15 +1057,42 @@ namespace ChildrenPath.Platform.Migrations
                 .Annotation("MySQL:Charset", "utf8mb4");
 
             migrationBuilder.CreateTable(
+                name: "PaymentMethods",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    SubscriptionId = table.Column<int>(type: "int", nullable: false),
+                    Brand = table.Column<string>(type: "varchar(30)", maxLength: 30, nullable: false),
+                    Last4 = table.Column<string>(type: "varchar(4)", maxLength: 4, nullable: false),
+                    Holder = table.Column<string>(type: "varchar(120)", maxLength: 120, nullable: false),
+                    ExpiresOn = table.Column<string>(type: "varchar(10)", maxLength: 10, nullable: false),
+                    IsPrimary = table.Column<bool>(type: "tinyint(1)", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_PaymentMethods", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_PaymentMethods_Subscriptions_SubscriptionId",
+                        column: x => x.SubscriptionId,
+                        principalTable: "Subscriptions",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                })
+                .Annotation("MySQL:Charset", "utf8mb4");
+
+            migrationBuilder.CreateTable(
                 name: "Payments",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
-                    TransactionId = table.Column<string>(type: "longtext", nullable: false),
-                    Amount = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
-                    Method = table.Column<int>(type: "int", nullable: false),
+                    TransactionId = table.Column<string>(type: "varchar(60)", maxLength: 60, nullable: false),
+                    Amount = table.Column<decimal>(type: "decimal(10,2)", nullable: false),
+                    Currency = table.Column<string>(type: "varchar(10)", maxLength: 10, nullable: false),
+                    Method = table.Column<string>(type: "varchar(30)", maxLength: 30, nullable: false),
                     PaidAt = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    IsRefunded = table.Column<bool>(type: "tinyint(1)", nullable: false),
                     InvoiceId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
@@ -931,6 +1125,11 @@ namespace ChildrenPath.Platform.Migrations
                 column: "NotificationId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_DriverActivities_OccurredAt",
+                table: "DriverActivities",
+                column: "OccurredAt");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_DriverAssignments_DriverId",
                 table: "DriverAssignments",
                 column: "DriverId");
@@ -941,8 +1140,26 @@ namespace ChildrenPath.Platform.Migrations
                 column: "DriverId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_ETAs_TrackingSessionId",
-                table: "ETAs",
+                name: "IX_Drivers_Code",
+                table: "Drivers",
+                column: "Code",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Drivers_Email",
+                table: "Drivers",
+                column: "Email",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Drivers_LicenseNumber",
+                table: "Drivers",
+                column: "LicenseNumber",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_EtAs_TrackingSessionId",
+                table: "EtAs",
                 column: "TrackingSessionId");
 
             migrationBuilder.CreateIndex(
@@ -986,6 +1203,11 @@ namespace ChildrenPath.Platform.Migrations
                 column: "AlertId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_PaymentMethods_SubscriptionId",
+                table: "PaymentMethods",
+                column: "SubscriptionId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Payments_InvoiceId",
                 table: "Payments",
                 column: "InvoiceId");
@@ -997,9 +1219,36 @@ namespace ChildrenPath.Platform.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
+                name: "IX_Profiles_UserId",
+                table: "Profiles",
+                column: "UserId",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_RouteStops_TripId",
+                table: "RouteStops",
+                column: "TripId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_StudentActivities_OccurredAt",
+                table: "StudentActivities",
+                column: "OccurredAt");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Students_Code",
+                table: "Students",
+                column: "Code",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Subscriptions_PlanId",
                 table: "Subscriptions",
                 column: "PlanId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_TripIncidentLogs_TripId",
+                table: "TripIncidentLogs",
+                column: "TripId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_VehicleDocuments_VehicleId",
@@ -1046,6 +1295,9 @@ namespace ChildrenPath.Platform.Migrations
                 name: "DeliveryLogs");
 
             migrationBuilder.DropTable(
+                name: "DriverActivities");
+
+            migrationBuilder.DropTable(
                 name: "DriverAssignments");
 
             migrationBuilder.DropTable(
@@ -1055,7 +1307,7 @@ namespace ChildrenPath.Platform.Migrations
                 name: "DriverProfile");
 
             migrationBuilder.DropTable(
-                name: "ETAs");
+                name: "EtAs");
 
             migrationBuilder.DropTable(
                 name: "Guardians");
@@ -1065,6 +1317,9 @@ namespace ChildrenPath.Platform.Migrations
 
             migrationBuilder.DropTable(
                 name: "Locations");
+
+            migrationBuilder.DropTable(
+                name: "MaintenanceAlerts");
 
             migrationBuilder.DropTable(
                 name: "MaintenanceRecords");
@@ -1082,19 +1337,28 @@ namespace ChildrenPath.Platform.Migrations
                 name: "ParentProfile");
 
             migrationBuilder.DropTable(
+                name: "PaymentMethods");
+
+            migrationBuilder.DropTable(
                 name: "Payments");
 
             migrationBuilder.DropTable(
                 name: "PickupPoints");
 
             migrationBuilder.DropTable(
-                name: "Preferences");
+                name: "RouteStops");
 
             migrationBuilder.DropTable(
                 name: "SchoolContracts");
 
             migrationBuilder.DropTable(
-                name: "Trips");
+                name: "StudentActivities");
+
+            migrationBuilder.DropTable(
+                name: "TripIncidentLogs");
+
+            migrationBuilder.DropTable(
+                name: "Users");
 
             migrationBuilder.DropTable(
                 name: "VehicleDocuments");
@@ -1115,13 +1379,16 @@ namespace ChildrenPath.Platform.Migrations
                 name: "Reports");
 
             migrationBuilder.DropTable(
+                name: "Profiles");
+
+            migrationBuilder.DropTable(
                 name: "Invoices");
 
             migrationBuilder.DropTable(
                 name: "Students");
 
             migrationBuilder.DropTable(
-                name: "Profiles");
+                name: "Trips");
 
             migrationBuilder.DropTable(
                 name: "Vehicles");
@@ -1137,19 +1404,6 @@ namespace ChildrenPath.Platform.Migrations
 
             migrationBuilder.DropTable(
                 name: "Plans");
-
-            migrationBuilder.DropPrimaryKey(
-                name: "PK_User",
-                table: "User");
-
-            migrationBuilder.RenameTable(
-                name: "User",
-                newName: "Users");
-
-            migrationBuilder.AddPrimaryKey(
-                name: "PK_Users",
-                table: "Users",
-                column: "Id");
         }
     }
 }

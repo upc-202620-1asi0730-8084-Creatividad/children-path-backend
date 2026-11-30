@@ -92,7 +92,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<Location> Locations { get; set; }
     public DbSet<ETA> EtAs { get; set; }
     
-    public DbSet<AttendanceEntity> Attendances { get; set; } 
+    public DbSet<AttendanceEntity> Attendances { get; set; }
     public DbSet<BoardingRecord> BoardingRecords { get; set; }
     public DbSet<AbsenceRecord> AbsenceRecords { get; set; }
     
@@ -254,6 +254,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
         // Composición: Report -> KPIs
         modelBuilder.Entity<Report>().HasMany(r => r.Kpis).WithOne().HasForeignKey(k => k.ReportId).OnDelete(DeleteBehavior.Cascade);
+        
+        modelBuilder.ApplyAttendanceConfiguration();
         
         modelBuilder.ApplyTripsConfiguration();
         
