@@ -1,8 +1,10 @@
-﻿namespace ChildrenPath.Platform.Profiles.Domain.Model.Entities;
+﻿using ChildrenPath.Platform.Profiles.Domain.Model.ValueObjects;
+
+namespace ChildrenPath.Platform.Profiles.Domain.Model.Entities;
 
 public class DriverProfile
 {
-    public int Id { get; private set; }
+    public ProfileId Id { get; private set; }
     public string LicenseNumber { get; private set; }
     public DateTime LicenseExpiry { get; private set; }
 

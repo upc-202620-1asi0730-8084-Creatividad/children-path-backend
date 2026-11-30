@@ -1,8 +1,11 @@
-﻿namespace ChildrenPath.Platform.Tracking.Domain.Model.Entities;
+﻿using ChildrenPath.Platform.Tracking.Domain.Model.ValueObjects;
+
+namespace ChildrenPath.Platform.Tracking.Domain.Model.Entities;
 
 public class ETA
 {
-    public int Id { get; private set; }
+    public int Id { get; private set; } 
+    public TrackingSessionId TrackingSessionId { get; private set; } 
     public DateTime EstimatedArrival { get; private set; }
     public int MinutesRemaining { get; private set; }
     public int StopId { get; private set; }

@@ -90,7 +90,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     
     public DbSet<TrackingSession> TrackingSessions { get; set; }
     public DbSet<Location> Locations { get; set; }
-    public DbSet<ETA> ETAs { get; set; }
+    public DbSet<ETA> EtAs { get; set; }
     
     public DbSet<AttendanceEntity> Attendances { get; set; } 
     public DbSet<BoardingRecord> BoardingRecords { get; set; }
@@ -106,12 +106,17 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<DeliveryLog> DeliveryLogs { get; set; }
     public DbSet<NotificationTemplate> NotificationTemplates { get; set; }
     public DbSet<AlertRule> AlertRules { get; set; }
+    
+    // Users DbSet
+    public DbSet<User> Users { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
         
         // Configuración User
+        modelBuilder.Entity<User>().HasKey(u => u.Id);
+        modelBuilder.Entity<User>().ToTable("Users");
         // Configuración User
         modelBuilder.Entity<User>().Property(u => u.Id)
             .HasConversion(new StronglyTypedIdConverter<UserId, int>(
@@ -146,12 +151,16 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         // Students
         modelBuilder.ApplyStudentsConfiguration();
         
-        // Profiles
+// ============================
+// Profiles
+// ============================
+        var profileIdConverter = new StronglyTypedIdConverter<ProfileId, int>(
+            id => id.Value,
+            v => new ProfileId(v));
+
         modelBuilder.Entity<Profile>().HasKey(p => p.Id);
         modelBuilder.Entity<Profile>().Property(p => p.Id)
-            .HasConversion(new StronglyTypedIdConverter<ProfileId, int>(
-                id => id.Value,
-                value => new ProfileId(value)))
+            .HasConversion(profileIdConverter)
             .ValueGeneratedOnAdd();
 
         modelBuilder.Entity<Profile>().Property(p => p.FirstName).IsRequired().HasMaxLength(100);
@@ -161,9 +170,31 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         modelBuilder.Entity<Profile>().Property(p => p.Role).HasConversion<string>().IsRequired();
         modelBuilder.Entity<Profile>().HasIndex(p => p.UserId).IsUnique();
 
-        modelBuilder.Entity<Profile>().HasOne(p => p.ParentProfile).WithOne().HasForeignKey<ParentProfile>(pp => pp.Id);
-        modelBuilder.Entity<Profile>().HasOne(p => p.DriverProfile).WithOne().HasForeignKey<DriverProfile>(dp => dp.Id);
-        modelBuilder.Entity<Profile>().HasOne(p => p.CompanyProfile).WithOne().HasForeignKey<CompanyProfile>(cp => cp.Id);        
+        // Shared-PK 1-1
+        modelBuilder.Entity<ParentProfile>().HasKey(pp => pp.Id);
+        modelBuilder.Entity<ParentProfile>().Property(pp => pp.Id).HasConversion(profileIdConverter);
+
+        modelBuilder.Entity<DriverProfile>().HasKey(dp => dp.Id);
+        modelBuilder.Entity<DriverProfile>().Property(dp => dp.Id).HasConversion(profileIdConverter);
+
+        modelBuilder.Entity<CompanyProfile>().HasKey(cp => cp.Id);
+        modelBuilder.Entity<CompanyProfile>().Property(cp => cp.Id).HasConversion(profileIdConverter);
+
+        modelBuilder.Entity<Profile>()
+            .HasOne(p => p.ParentProfile)
+            .WithOne()
+            .HasForeignKey<ParentProfile>(pp => pp.Id);
+
+        modelBuilder.Entity<Profile>()
+            .HasOne(p => p.DriverProfile)
+            .WithOne()
+            .HasForeignKey<DriverProfile>(dp => dp.Id);
+
+        modelBuilder.Entity<Profile>()
+            .HasOne(p => p.CompanyProfile)
+            .WithOne()
+            .HasForeignKey<CompanyProfile>(cp => cp.Id);        
+        
         // Configuración de Subscriptions y Payments
         modelBuilder.ApplySubscriptionsConfiguration();
         
@@ -173,42 +204,47 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         // Configuración de Assignments
         modelBuilder.ApplyAssignmentsConfiguration();
         
-        // Configuración de Tracking
+// ============================
+// Tracking
+// ============================
+        var trackingSessionIdConverter = new StronglyTypedIdConverter<TrackingSessionId, int>(
+            id => id.Value,
+            v => new TrackingSessionId(v));
+
         modelBuilder.Entity<TrackingSession>().HasKey(t => t.Id);
-        
-        // Convertimos el Value Object TrackingSessionId a int para la base de datos
         modelBuilder.Entity<TrackingSession>().Property(t => t.Id)
-            .HasConversion(new StronglyTypedIdConverter<TrackingSessionId, int>(
-                id => id.Value, 
-                value => new TrackingSessionId(value)))
+            .HasConversion(trackingSessionIdConverter)
             .ValueGeneratedOnAdd();
 
-        // Composición: TrackingSession -> Locations
-        // Usamos PropertyAccessMode.Field para que EF Core modifique la lista privada _locations
+// --- Location ---
+        modelBuilder.Entity<Location>().HasKey(l => l.Id);
+        modelBuilder.Entity<Location>().Property(l => l.TrackingSessionId)
+            .HasConversion(trackingSessionIdConverter);
+
         modelBuilder.Entity<TrackingSession>()
             .HasMany(t => t.Locations)
             .WithOne()
-            .HasForeignKey("TrackingSessionId") // Crea la FK oculta automáticamente
+            .HasForeignKey(l => l.TrackingSessionId)
             .OnDelete(DeleteBehavior.Cascade);
 
         modelBuilder.Entity<TrackingSession>()
             .Navigation(t => t.Locations)
             .UsePropertyAccessMode(PropertyAccessMode.Field);
 
-        // Composición: TrackingSession -> ETAs
+// --- ETA ---
+        modelBuilder.Entity<ETA>().HasKey(e => e.Id);
+        modelBuilder.Entity<ETA>().Property(e => e.TrackingSessionId)
+            .HasConversion(trackingSessionIdConverter);
+
         modelBuilder.Entity<TrackingSession>()
             .HasMany(t => t.ETAs)
             .WithOne()
-            .HasForeignKey("TrackingSessionId")
+            .HasForeignKey(e => e.TrackingSessionId)
             .OnDelete(DeleteBehavior.Cascade);
 
         modelBuilder.Entity<TrackingSession>()
             .Navigation(t => t.ETAs)
-            .UsePropertyAccessMode(PropertyAccessMode.Field);        
-        modelBuilder.ApplyAttendanceConfiguration();
-        
-        modelBuilder.ApplyAlertsConfiguration();
-        modelBuilder.ApplyAnalyticsConfiguration(); 
+            .UsePropertyAccessMode(PropertyAccessMode.Field);
         
         // Configuración de Analytics
         modelBuilder.Entity<Report>().HasKey(r => r.Id);

@@ -11,7 +11,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace ChildrenPath.Platform.Dashboard.Interfaces.Rest;
 
 [ApiController]
-[Route("api/v1/[controller]")]
+[Route("api/v1/dashboardViews")]
 public class DashboardController(IDashboardQueryService dashboardQueryService) : ControllerBase
 {
     [HttpGet]
