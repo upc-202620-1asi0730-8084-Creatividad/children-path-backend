@@ -98,6 +98,16 @@ using ChildrenPath.Platform.Drivers.Application.QueryServices;
 using ChildrenPath.Platform.Drivers.Application.Internal.CommandServices;
 using ChildrenPath.Platform.Drivers.Application.Internal.QueryServices;
 using ChildrenPath.Platform.Iam.Domain.Model.Aggregates;
+using ChildrenPath.Platform.Incidents.Application.Internal.QueryServices;
+using ChildrenPath.Platform.Incidents.Application.QueryServices;
+using ChildrenPath.Platform.Incidents.Domain.Repositories;
+using ChildrenPath.Platform.Incidents.Infrastructure.Persistence.EntityFrameworkCore.Repositories;
+using ChildrenPath.Platform.Routes.Application.CommandServices;
+using ChildrenPath.Platform.Routes.Application.Internal.CommandServices;
+using ChildrenPath.Platform.Routes.Application.Internal.QueryServices;
+using ChildrenPath.Platform.Routes.Application.QueryServices;
+using ChildrenPath.Platform.Routes.Domain.Repositories;
+using ChildrenPath.Platform.Routes.Infrastructure.Persistence.EntityFrameworkCore.Repositories;
 using ChildrenPath.Platform.Subscriptions.Domain.Repositories;
 using ChildrenPath.Platform.Subscriptions.Infrastructure.Persistence.EntityFrameworkCore.Repositories;
 using ChildrenPath.Platform.Subscriptions.Application.CommandServices;
@@ -264,6 +274,14 @@ builder.Services.AddScoped<ISubscriptionQueryService, SubscriptionQueryService>(
 
 builder.Services.AddScoped<IDashboardRepository, DashboardRepository>();
 builder.Services.AddScoped<IDashboardQueryService, DashboardQueryService>();
+
+builder.Services.AddScoped<IRouteRepository, RouteRepository>();
+builder.Services.AddScoped<IRouteQueryService, RouteQueryService>();
+builder.Services.AddScoped<IRouteCommandService, RouteCommandService>();
+
+// Incidents
+builder.Services.AddScoped<IIncidentRepository, IncidentRepository>();
+builder.Services.AddScoped<IIncidentQueryService, IncidentQueryService>();
 
 // ==========================================
 // 2. CONSTRUCCIÓN DE LA APP

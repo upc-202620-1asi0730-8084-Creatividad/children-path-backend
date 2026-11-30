@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace ChildrenPath.Platform.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261130110750_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20261130163421_InitialCleanRoutes")]
+    partial class InitialCleanRoutes
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -1124,6 +1124,142 @@ namespace ChildrenPath.Platform.Migrations
                     b.ToTable("Users", (string)null);
                 });
 
+            modelBuilder.Entity("ChildrenPath.Platform.Incidents.Domain.Model.Aggregate.Incident", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("District")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("DriverName")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("EvidenceCount")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("FollowUpRequired")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTime>("ReportedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ReportedBy")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Resolution")
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("ResponseTimeMinutes")
+                        .HasColumnType("int");
+
+                    b.Property<string>("RouteName")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("SchoolName")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Severity")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("StudentName")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("VehiclePlate")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Incidents");
+                });
+
+            modelBuilder.Entity("ChildrenPath.Platform.Incidents.Domain.Model.Entities.IncidentActivity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Time")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("IncidentActivities");
+                });
+
+            modelBuilder.Entity("ChildrenPath.Platform.Incidents.Domain.Model.Entities.IncidentReview", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("DueDate")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("IncidentCode")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Severity")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("IncidentReviews");
+                });
+
             modelBuilder.Entity("ChildrenPath.Platform.Profiles.Domain.Model.Aggregates.Profile", b =>
                 {
                     b.Property<int>("Id")
@@ -1221,6 +1357,160 @@ namespace ChildrenPath.Platform.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("ParentProfile");
+                });
+
+            modelBuilder.Entity("ChildrenPath.Platform.Routes.Domain.Model.Aggregate.SchoolRoute", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("AssignedDriver")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("AssignedStudents")
+                        .HasColumnType("int");
+
+                    b.Property<string>("AssignedVehicle")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
+
+                    b.Property<string>("Color")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("CoveragePercentage")
+                        .HasColumnType("int");
+
+                    b.Property<string>("District")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("EndTime")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("EstimatedDuration")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("LastOptimizedAt")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("varchar(120)");
+
+                    b.Property<bool>("NeedsOptimization")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("NextServiceAt")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("OptimizationScore")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ScheduleLabel")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("School")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("StartTime")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
+
+                    b.Property<int>("Stops")
+                        .HasColumnType("int");
+
+                    b.Property<int>("VehicleCapacity")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("SchoolRoutes");
+                });
+
+            modelBuilder.Entity("ChildrenPath.Platform.Routes.Domain.Model.Entities.RouteActivity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("RouteName")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Time")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("RouteActivities");
+                });
+
+            modelBuilder.Entity("ChildrenPath.Platform.Routes.Domain.Model.Entities.RouteReview", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("DueDate")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Priority")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("RouteCode")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("RouteName")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("RouteReviews");
                 });
 
             modelBuilder.Entity("ChildrenPath.Platform.Students.Domain.Model.Aggregates.Student", b =>
@@ -2042,6 +2332,80 @@ namespace ChildrenPath.Platform.Migrations
                         .WithOne("ParentProfile")
                         .HasForeignKey("ChildrenPath.Platform.Profiles.Domain.Model.Entities.ParentProfile", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("ChildrenPath.Platform.Routes.Domain.Model.Aggregate.SchoolRoute", b =>
+                {
+                    b.OwnsMany("ChildrenPath.Platform.Routes.Domain.Model.ValueObjects.RouteCoordinate", "Coordinates", b1 =>
+                        {
+                            b1.Property<int>("SchoolRouteId")
+                                .HasColumnType("int");
+
+                            b1.Property<double>("Lat")
+                                .HasColumnType("double");
+
+                            b1.Property<double>("Lng")
+                                .HasColumnType("double");
+
+                            b1.HasKey("SchoolRouteId", "Lat", "Lng");
+
+                            b1.ToTable("RouteCoordinates", (string)null);
+
+                            b1.WithOwner()
+                                .HasForeignKey("SchoolRouteId");
+                        });
+
+                    b.OwnsOne("ChildrenPath.Platform.Routes.Domain.Model.ValueObjects.RouteCoordinate", "SchoolCoordinates", b1 =>
+                        {
+                            b1.Property<int>("SchoolRouteId")
+                                .HasColumnType("int");
+
+                            b1.Property<double>("Lat")
+                                .HasColumnType("double");
+
+                            b1.Property<double>("Lng")
+                                .HasColumnType("double");
+
+                            b1.HasKey("SchoolRouteId");
+
+                            b1.ToTable("RouteSchoolCoordinates", (string)null);
+
+                            b1.WithOwner()
+                                .HasForeignKey("SchoolRouteId");
+                        });
+
+                    b.OwnsMany("ChildrenPath.Platform.Routes.Domain.Model.ValueObjects.RouteCheckpoint", "Checkpoints", b1 =>
+                        {
+                            b1.Property<int>("SchoolRouteId")
+                                .HasColumnType("int");
+
+                            b1.Property<string>("Name")
+                                .HasColumnType("varchar(255)");
+
+                            b1.Property<double>("Lat")
+                                .HasColumnType("double");
+
+                            b1.Property<double>("Lng")
+                                .HasColumnType("double");
+
+                            b1.Property<string>("Type")
+                                .IsRequired()
+                                .HasColumnType("longtext");
+
+                            b1.HasKey("SchoolRouteId", "Name");
+
+                            b1.ToTable("RouteCheckpoints", (string)null);
+
+                            b1.WithOwner()
+                                .HasForeignKey("SchoolRouteId");
+                        });
+
+                    b.Navigation("Checkpoints");
+
+                    b.Navigation("Coordinates");
+
+                    b.Navigation("SchoolCoordinates")
                         .IsRequired();
                 });
 

@@ -26,6 +26,12 @@ using ChildrenPath.Platform.Drivers.Domain.Model.Entities;
 using ChildrenPath.Platform.Drivers.Domain.Model.ValueObjects;
 using ChildrenPath.Platform.Fleet.Domain.Model.Aggregates;
 using ChildrenPath.Platform.Fleet.Domain.Model.Entities;
+using ChildrenPath.Platform.Incidents.Domain.Model.Aggregate;
+using ChildrenPath.Platform.Incidents.Domain.Model.Entities;
+using ChildrenPath.Platform.Incidents.Domain.Model.ValueObjects;
+using ChildrenPath.Platform.Routes.Domain.Model.Aggregate;
+using ChildrenPath.Platform.Routes.Domain.Model.Entities;
+using ChildrenPath.Platform.Routes.Domain.Model.ValueObjects;
 using ChildrenPath.Platform.Shared.Domain;
 using ChildrenPath.Platform.Tracking.Domain.Model.Aggregate;
 using ChildrenPath.Platform.Tracking.Domain.Model.Entities;
@@ -51,6 +57,7 @@ public static class SeedData
         await SeedAssignmentsAsync(db);
         await SeedAnalyticsAsync(db);
         await SeedAttendanceAsync(db);
+        await SeedRoutesAsync(db);
     }
 
     // ==========================================
@@ -1139,6 +1146,201 @@ private static async Task SeedAttendanceAsync(AppDbContext db)
     records[4].MarkAbsent("Guardian notified about absence.", false);
 
     db.Attendances.AddRange(records);
+    await db.SaveChangesAsync();
+}
+
+private static async Task SeedRoutesAsync(AppDbContext db)
+{
+    if (await db.SchoolRoutes.AnyAsync()) return; // Idempotente
+
+    // ─────────────────────────────────────────────
+    // RUTA 1 — Miraflores School Route
+    // ─────────────────────────────────────────────
+    var route1 = new SchoolRoute(
+        "RT-001", "Miraflores School Route", "Miraflores", "Lima Norte School",
+        "Morning service", "06:45", "07:45", "Carlos Pérez", "KW-204", 16, 18,
+        12, 96, 94, "58 min", RouteStatus.Active, "2026-07-06T06:45:00", "2026-07-04", false, "#1b83c9"
+    );
+    route1.Coordinates.AddRange(new List<RouteCoordinate>
+    {
+        new() { Lat = -12.1195, Lng = -77.0308 },
+        new() { Lat = -12.1178, Lng = -77.0288 },
+        new() { Lat = -12.1156, Lng = -77.0265 },
+        new() { Lat = -12.1130, Lng = -77.0240 },
+        new() { Lat = -12.1105, Lng = -77.0215 },
+        new() { Lat = -12.1080, Lng = -77.0190 },
+        new() { Lat = -12.1055, Lng = -77.0165 }
+    });
+    route1.Checkpoints.AddRange(new List<RouteCheckpoint>
+    {
+        new() { Name = "Calle Pino 42", Lat = -12.1195, Lng = -77.0308, Type = "pickup" },
+        new() { Name = "Av. Pardo", Lat = -12.1156, Lng = -77.0265, Type = "checkpoint" },
+        new() { Name = "Óvalo Gutierrez", Lat = -12.1105, Lng = -77.0215, Type = "checkpoint" },
+        new() { Name = "Lima Norte School", Lat = -12.1055, Lng = -77.0165, Type = "school" }
+    });
+    route1.SchoolCoordinates.Lat = -12.1055;
+    route1.SchoolCoordinates.Lng = -77.0165;
+
+    // ─────────────────────────────────────────────
+    // RUTA 2 — San Isidro Morning Route
+    // ─────────────────────────────────────────────
+    var route2 = new SchoolRoute(
+        "RT-002", "San Isidro Morning Route", "San Isidro", "Santa María School",
+        "Morning service", "06:50", "07:55", "María Gómez", "KW-118", 13, 15,
+        10, 91, 88, "64 min", RouteStatus.Scheduled, "2026-07-06T06:50:00", "2026-07-03", false, "#7c3aed"
+    );
+    route2.Coordinates.AddRange(new List<RouteCoordinate>
+    {
+        new() { Lat = -12.0975, Lng = -77.0365 },
+        new() { Lat = -12.0940, Lng = -77.0335 },
+        new() { Lat = -12.0905, Lng = -77.0305 },
+        new() { Lat = -12.0870, Lng = -77.0275 },
+        new() { Lat = -12.0835, Lng = -77.0245 },
+        new() { Lat = -12.0800, Lng = -77.0215 }
+    });
+    route2.Checkpoints.AddRange(new List<RouteCheckpoint>
+    {
+        new() { Name = "Av. Robles 115", Lat = -12.0975, Lng = -77.0365, Type = "pickup" },
+        new() { Name = "Javier Prado", Lat = -12.0905, Lng = -77.0305, Type = "checkpoint" },
+        new() { Name = "Av. Salaverry", Lat = -12.0870, Lng = -77.0275, Type = "checkpoint" },
+        new() { Name = "Santa María School", Lat = -12.0800, Lng = -77.0215, Type = "school" }
+    });
+    route2.SchoolCoordinates.Lat = -12.0800;
+    route2.SchoolCoordinates.Lng = -77.0215;
+
+    // ─────────────────────────────────────────────
+    // RUTA 3 — Surco Pickup Route
+    // ─────────────────────────────────────────────
+    var route3 = new SchoolRoute(
+        "RT-003", "Surco Pickup Route", "Santiago de Surco", "Cambridge School",
+        "Morning service", "06:35", "07:50", "Luis Torres", "KW-076", 20, 22,
+        15, 84, 76, "75 min", RouteStatus.Review, "2026-07-06T06:35:00", "2026-06-28", true, "#f59e0b"
+    );
+    route3.Coordinates.AddRange(new List<RouteCoordinate>
+    {
+        new() { Lat = -12.1461, Lng = -76.9961 },
+        new() { Lat = -12.1420, Lng = -77.0010 },
+        new() { Lat = -12.1378, Lng = -77.0060 },
+        new() { Lat = -12.1336, Lng = -77.0110 },
+        new() { Lat = -12.1294, Lng = -77.0160 },
+        new() { Lat = -12.1252, Lng = -77.0210 },
+        new() { Lat = -12.1210, Lng = -77.0260 }
+    });
+    route3.Checkpoints.AddRange(new List<RouteCheckpoint>
+    {
+        new() { Name = "Caminos del Inca", Lat = -12.1461, Lng = -76.9961, Type = "pickup" },
+        new() { Name = "Benavides", Lat = -12.1378, Lng = -77.0060, Type = "checkpoint" },
+        new() { Name = "Cambridge School", Lat = -12.1210, Lng = -77.0260, Type = "school" }
+    });
+    route3.SchoolCoordinates.Lat = -12.1210;
+    route3.SchoolCoordinates.Lng = -77.0260;
+
+    // ─────────────────────────────────────────────
+    // RUTA 4 — La Molina Afternoon Route
+    // ─────────────────────────────────────────────
+    var route4 = new SchoolRoute(
+        "RT-004", "La Molina Afternoon Route", "La Molina", "Newton College",
+        "Afternoon return", "15:10", "16:15", "Andrea Rojas", "KW-311", 11, 17,
+        9, 94, 91, "62 min", RouteStatus.Active, "2026-07-05T15:10:00", "2026-07-02", false, "#10b981"
+    );
+    route4.Coordinates.AddRange(new List<RouteCoordinate>
+    {
+        new() { Lat = -12.0792, Lng = -76.9451 },
+        new() { Lat = -12.0760, Lng = -76.9520 },
+        new() { Lat = -12.0728, Lng = -76.9590 },
+        new() { Lat = -12.0696, Lng = -76.9660 },
+        new() { Lat = -12.0664, Lng = -76.9730 }
+    });
+    route4.Checkpoints.AddRange(new List<RouteCheckpoint>
+    {
+        new() { Name = "Av. La Molina", Lat = -12.0792, Lng = -76.9451, Type = "pickup" },
+        new() { Name = "Molicentro", Lat = -12.0728, Lng = -76.9590, Type = "checkpoint" },
+        new() { Name = "Newton College", Lat = -12.0664, Lng = -76.9730, Type = "school" }
+    });
+    route4.SchoolCoordinates.Lat = -12.0664;
+    route4.SchoolCoordinates.Lng = -76.9730;
+
+    db.SchoolRoutes.AddRange(route1, route2, route3, route4);
+
+    // ─────────────────────────────────────────────
+    // RESEÑAS (Reviews)
+    // ─────────────────────────────────────────────
+    db.RouteReviews.AddRange(
+        new RouteReview
+        {
+            RouteCode = "RT-003", RouteName = "Surco Pickup Route",
+            Title = "Route optimization required",
+            Description = "The route has exceeded the expected duration during the last three services.",
+            DueDate = "2026-07-08", Priority = "high"
+        },
+        new RouteReview
+        {
+            RouteCode = "RT-002", RouteName = "San Isidro Morning Route",
+            Title = "Stop sequence review",
+            Description = "Two stops can be reordered to reduce waiting time and fuel consumption.",
+            DueDate = "2026-07-12", Priority = "medium"
+        }
+    );
+
+    // ─────────────────────────────────────────────
+    // ACTIVIDADES (Activities)
+    // ─────────────────────────────────────────────
+    db.RouteActivities.AddRange(
+        new RouteActivity
+        {
+            Time = "6:45 AM", Title = "Route dispatch confirmed",
+            Description = "RT-001 started with 16 assigned students and vehicle KW-204.",
+            RouteName = "Miraflores School Route", Status = "completed"
+        },
+        new RouteActivity
+        {
+            Time = "7:12 AM", Title = "Coverage checkpoint updated",
+            Description = "RT-002 confirmed the second checkpoint near Javier Prado.",
+            RouteName = "San Isidro Morning Route", Status = "active"
+        },
+        new RouteActivity
+        {
+            Time = "8:05 AM", Title = "Optimization suggestion generated",
+            Description = "RT-003 requires review due to accumulated delays and additional stops.",
+            RouteName = "Surco Pickup Route", Status = "pending"
+        }
+    );
+
+    await db.SaveChangesAsync();
+}
+
+private static async Task SeedIncidentsAsync(AppDbContext db)
+{
+    if (await db.Incidents.AnyAsync()) return;
+
+    var inc1 = new Incident(
+        "INC-001", "Minor incident follow-up", 
+        "KW-204 reported a minor student boarding issue that requires company admin review.",
+        IncidentType.Behavior, IncidentSeverity.Critical, IncidentStatus.Escalated,
+        "Miraflores School Route", "KW-204", "Carlos Pérez", "Lima Norte School", 
+        "Miraflores", "Carlos Pérez", 18, 2, "Maria Vega"
+    );
+
+    var inc2 = new Incident(
+        "INC-002", "Route delay escalation", 
+        "KW-118 exceeded the accepted delay threshold during the morning route.",
+        IncidentType.Delay, IncidentSeverity.High, IncidentStatus.InReview,
+        "San Isidro Morning Route", "KW-118", "María Gómez", "Santa Maria School", 
+        "San Isidro", "System monitor", 12, 1
+    );
+
+    db.Incidents.AddRange(inc1, inc2);
+
+    db.IncidentReviews.AddRange(
+        new IncidentReview { Title = "Critical incident escalation", Description = "INC-001 requires company administrator follow-up before closing the operational day.", Severity = "critical", IncidentCode = "INC-001", DueDate = "2026-07-08" },
+        new IncidentReview { Title = "Delay report validation", Description = "INC-002 must be validated against tracking and attendance records.", Severity = "high", IncidentCode = "INC-002", DueDate = "2026-07-08" }
+    );
+
+    db.IncidentActivities.AddRange(
+        new IncidentActivity { Time = "8:10 AM", Title = "Incident escalation requested", Description = "INC-001 was escalated to company administration.", Status = "active" },
+        new IncidentActivity { Time = "7:45 AM", Title = "Delay evidence attached", Description = "Tracking evidence was linked to INC-002.", Status = "completed" }
+    );
+
     await db.SaveChangesAsync();
 }
     

@@ -7,7 +7,7 @@ using MySql.EntityFrameworkCore.Metadata;
 namespace ChildrenPath.Platform.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialCreate : Migration
+    public partial class InitialCleanRoutes : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -266,6 +266,72 @@ namespace ChildrenPath.Platform.Migrations
                 .Annotation("MySQL:Charset", "utf8mb4");
 
             migrationBuilder.CreateTable(
+                name: "IncidentActivities",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    Time = table.Column<string>(type: "longtext", nullable: false),
+                    Title = table.Column<string>(type: "longtext", nullable: false),
+                    Description = table.Column<string>(type: "longtext", nullable: false),
+                    Status = table.Column<string>(type: "longtext", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_IncidentActivities", x => x.Id);
+                })
+                .Annotation("MySQL:Charset", "utf8mb4");
+
+            migrationBuilder.CreateTable(
+                name: "IncidentReviews",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    Title = table.Column<string>(type: "longtext", nullable: false),
+                    Description = table.Column<string>(type: "longtext", nullable: false),
+                    Severity = table.Column<string>(type: "longtext", nullable: false),
+                    IncidentCode = table.Column<string>(type: "longtext", nullable: false),
+                    DueDate = table.Column<string>(type: "longtext", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_IncidentReviews", x => x.Id);
+                })
+                .Annotation("MySQL:Charset", "utf8mb4");
+
+            migrationBuilder.CreateTable(
+                name: "Incidents",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    Code = table.Column<string>(type: "varchar(20)", maxLength: 20, nullable: false),
+                    Title = table.Column<string>(type: "longtext", nullable: false),
+                    Description = table.Column<string>(type: "longtext", nullable: false),
+                    Type = table.Column<string>(type: "longtext", nullable: false),
+                    Severity = table.Column<string>(type: "longtext", nullable: false),
+                    Status = table.Column<string>(type: "longtext", nullable: false),
+                    RouteName = table.Column<string>(type: "longtext", nullable: false),
+                    VehiclePlate = table.Column<string>(type: "longtext", nullable: false),
+                    DriverName = table.Column<string>(type: "longtext", nullable: false),
+                    SchoolName = table.Column<string>(type: "longtext", nullable: false),
+                    District = table.Column<string>(type: "longtext", nullable: false),
+                    ReportedBy = table.Column<string>(type: "longtext", nullable: false),
+                    ReportedAt = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    StudentName = table.Column<string>(type: "longtext", nullable: true),
+                    EvidenceCount = table.Column<int>(type: "int", nullable: false),
+                    FollowUpRequired = table.Column<bool>(type: "tinyint(1)", nullable: false),
+                    Resolution = table.Column<string>(type: "longtext", nullable: true),
+                    ResponseTimeMinutes = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Incidents", x => x.Id);
+                })
+                .Annotation("MySQL:Charset", "utf8mb4");
+
+            migrationBuilder.CreateTable(
                 name: "MaintenanceAlerts",
                 columns: table => new
                 {
@@ -365,6 +431,43 @@ namespace ChildrenPath.Platform.Migrations
                 .Annotation("MySQL:Charset", "utf8mb4");
 
             migrationBuilder.CreateTable(
+                name: "RouteActivities",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    Time = table.Column<string>(type: "longtext", nullable: false),
+                    Title = table.Column<string>(type: "longtext", nullable: false),
+                    Description = table.Column<string>(type: "longtext", nullable: false),
+                    RouteName = table.Column<string>(type: "longtext", nullable: false),
+                    Status = table.Column<string>(type: "longtext", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_RouteActivities", x => x.Id);
+                })
+                .Annotation("MySQL:Charset", "utf8mb4");
+
+            migrationBuilder.CreateTable(
+                name: "RouteReviews",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    RouteCode = table.Column<string>(type: "longtext", nullable: false),
+                    RouteName = table.Column<string>(type: "longtext", nullable: false),
+                    Title = table.Column<string>(type: "longtext", nullable: false),
+                    Description = table.Column<string>(type: "longtext", nullable: false),
+                    DueDate = table.Column<string>(type: "longtext", nullable: false),
+                    Priority = table.Column<string>(type: "longtext", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_RouteReviews", x => x.Id);
+                })
+                .Annotation("MySQL:Charset", "utf8mb4");
+
+            migrationBuilder.CreateTable(
                 name: "SchoolContracts",
                 columns: table => new
                 {
@@ -384,6 +487,39 @@ namespace ChildrenPath.Platform.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_SchoolContracts", x => x.Id);
+                })
+                .Annotation("MySQL:Charset", "utf8mb4");
+
+            migrationBuilder.CreateTable(
+                name: "SchoolRoutes",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    Code = table.Column<string>(type: "varchar(20)", maxLength: 20, nullable: false),
+                    Name = table.Column<string>(type: "varchar(120)", maxLength: 120, nullable: false),
+                    District = table.Column<string>(type: "longtext", nullable: false),
+                    School = table.Column<string>(type: "longtext", nullable: false),
+                    ScheduleLabel = table.Column<string>(type: "longtext", nullable: false),
+                    StartTime = table.Column<string>(type: "longtext", nullable: false),
+                    EndTime = table.Column<string>(type: "longtext", nullable: false),
+                    AssignedDriver = table.Column<string>(type: "longtext", nullable: false),
+                    AssignedVehicle = table.Column<string>(type: "longtext", nullable: false),
+                    AssignedStudents = table.Column<int>(type: "int", nullable: false),
+                    VehicleCapacity = table.Column<int>(type: "int", nullable: false),
+                    Stops = table.Column<int>(type: "int", nullable: false),
+                    CoveragePercentage = table.Column<int>(type: "int", nullable: false),
+                    OptimizationScore = table.Column<int>(type: "int", nullable: false),
+                    EstimatedDuration = table.Column<string>(type: "longtext", nullable: false),
+                    Status = table.Column<string>(type: "varchar(30)", maxLength: 30, nullable: false),
+                    NextServiceAt = table.Column<string>(type: "longtext", nullable: false),
+                    LastOptimizedAt = table.Column<string>(type: "longtext", nullable: false),
+                    NeedsOptimization = table.Column<bool>(type: "tinyint(1)", nullable: false),
+                    Color = table.Column<string>(type: "longtext", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_SchoolRoutes", x => x.Id);
                 })
                 .Annotation("MySQL:Charset", "utf8mb4");
 
@@ -787,6 +923,68 @@ namespace ChildrenPath.Platform.Migrations
                         name: "FK_Metrics_Reports_ReportId",
                         column: x => x.ReportId,
                         principalTable: "Reports",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                })
+                .Annotation("MySQL:Charset", "utf8mb4");
+
+            migrationBuilder.CreateTable(
+                name: "RouteCheckpoints",
+                columns: table => new
+                {
+                    Name = table.Column<string>(type: "varchar(255)", nullable: false),
+                    SchoolRouteId = table.Column<int>(type: "int", nullable: false),
+                    Lat = table.Column<double>(type: "double", nullable: false),
+                    Lng = table.Column<double>(type: "double", nullable: false),
+                    Type = table.Column<string>(type: "longtext", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_RouteCheckpoints", x => new { x.SchoolRouteId, x.Name });
+                    table.ForeignKey(
+                        name: "FK_RouteCheckpoints_SchoolRoutes_SchoolRouteId",
+                        column: x => x.SchoolRouteId,
+                        principalTable: "SchoolRoutes",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                })
+                .Annotation("MySQL:Charset", "utf8mb4");
+
+            migrationBuilder.CreateTable(
+                name: "RouteCoordinates",
+                columns: table => new
+                {
+                    Lat = table.Column<double>(type: "double", nullable: false),
+                    Lng = table.Column<double>(type: "double", nullable: false),
+                    SchoolRouteId = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_RouteCoordinates", x => new { x.SchoolRouteId, x.Lat, x.Lng });
+                    table.ForeignKey(
+                        name: "FK_RouteCoordinates_SchoolRoutes_SchoolRouteId",
+                        column: x => x.SchoolRouteId,
+                        principalTable: "SchoolRoutes",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                })
+                .Annotation("MySQL:Charset", "utf8mb4");
+
+            migrationBuilder.CreateTable(
+                name: "RouteSchoolCoordinates",
+                columns: table => new
+                {
+                    SchoolRouteId = table.Column<int>(type: "int", nullable: false),
+                    Lat = table.Column<double>(type: "double", nullable: false),
+                    Lng = table.Column<double>(type: "double", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_RouteSchoolCoordinates", x => x.SchoolRouteId);
+                    table.ForeignKey(
+                        name: "FK_RouteSchoolCoordinates_SchoolRoutes_SchoolRouteId",
+                        column: x => x.SchoolRouteId,
+                        principalTable: "SchoolRoutes",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 })
@@ -1313,6 +1511,15 @@ namespace ChildrenPath.Platform.Migrations
                 name: "Guardians");
 
             migrationBuilder.DropTable(
+                name: "IncidentActivities");
+
+            migrationBuilder.DropTable(
+                name: "IncidentReviews");
+
+            migrationBuilder.DropTable(
+                name: "Incidents");
+
+            migrationBuilder.DropTable(
                 name: "Kpis");
 
             migrationBuilder.DropTable(
@@ -1344,6 +1551,21 @@ namespace ChildrenPath.Platform.Migrations
 
             migrationBuilder.DropTable(
                 name: "PickupPoints");
+
+            migrationBuilder.DropTable(
+                name: "RouteActivities");
+
+            migrationBuilder.DropTable(
+                name: "RouteCheckpoints");
+
+            migrationBuilder.DropTable(
+                name: "RouteCoordinates");
+
+            migrationBuilder.DropTable(
+                name: "RouteReviews");
+
+            migrationBuilder.DropTable(
+                name: "RouteSchoolCoordinates");
 
             migrationBuilder.DropTable(
                 name: "RouteStops");
@@ -1386,6 +1608,9 @@ namespace ChildrenPath.Platform.Migrations
 
             migrationBuilder.DropTable(
                 name: "Students");
+
+            migrationBuilder.DropTable(
+                name: "SchoolRoutes");
 
             migrationBuilder.DropTable(
                 name: "Trips");
