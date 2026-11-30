@@ -23,7 +23,7 @@ public class AlertDashboardQueryService(IAlertQueryService alertQueryService)
             Category: a.Type is AlertType.Delay or AlertType.Emergency ? "alert" : "notification",
             Type: a.Type.ToString().ToLowerInvariant(),
             Priority: a.Priority.ToString().ToLowerInvariant(),
-            Status: a.Status == AlertStatus.Resolved ? "acknowledged" : "new",
+            Status: (a.IsRead || a.Status == AlertStatus.Resolved) ? "acknowledged" : "new",
             Title: a.Type == AlertType.Delay ? "Route delay detected" : "Incident report",
             Message: a.Message,
             CreatedAt: a.CreatedAt ?? DateTimeOffset.UtcNow,

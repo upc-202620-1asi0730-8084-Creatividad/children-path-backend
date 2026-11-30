@@ -10,7 +10,6 @@ namespace ChildrenPath.Platform.Alerts.Infrastructure.Persistence.EntityFramewor
 public class AlertRepository(AppDbContext context)
     : BaseRepository<Alert>(context), IAlertRepository
 {
-    // Variable privada. Al usar _context, evitamos cualquier error de herencia.
     private readonly AppDbContext _context = context;
 
     public async Task<IEnumerable<Alert>> FindByTripIdAsync(int tripId, CancellationToken cancellationToken = default)

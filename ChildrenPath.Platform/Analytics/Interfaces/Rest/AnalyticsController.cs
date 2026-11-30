@@ -17,11 +17,10 @@ public class AnalyticsController(
     IAnalyticsDashboardQueryService analyticsDashboardQueryService)
     : ControllerBase
 {
-    [HttpGet("dashboard")]
+    [HttpGet("/api/v1/analyticsDashboard")]
     [EndpointSummary("get analytics dashboard")]
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(AnalyticsDashboardResource))]
-    public async Task<IActionResult> GetDashboard(CancellationToken cancellationToken)
-    {
+    public async Task<IActionResult> GetDashboard(CancellationToken cancellationToken)    {
         var result = await analyticsDashboardQueryService
             .Handle(new GetAnalyticsDashboardQuery(), cancellationToken);
 

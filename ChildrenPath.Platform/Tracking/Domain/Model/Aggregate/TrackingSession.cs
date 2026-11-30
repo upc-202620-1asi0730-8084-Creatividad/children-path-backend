@@ -10,10 +10,10 @@ public enum TrackingStatus { Active, Paused, Stopped, Lost }
 public partial class TrackingSession : AggregateRoot
 {
     private readonly List<Location> _locations = new();
-    private readonly List<ETA> _etas = new();
+    private readonly List<ETA> _eTAs = new();
 
     public IReadOnlyCollection<Location> Locations => _locations.AsReadOnly();
-    public IReadOnlyCollection<ETA> ETAs => _etas.AsReadOnly();
+    public IReadOnlyCollection<ETA> ETAs => _eTAs.AsReadOnly();
 
     public TrackingSessionId Id { get; private set; }
     public int TripId { get; private set; }
@@ -47,7 +47,7 @@ public partial class TrackingSession : AggregateRoot
 
     public void AddETA(DateTime estimatedArrival, int minutesRemaining, int stopId)
     {
-        _etas.Add(new ETA(estimatedArrival, minutesRemaining, stopId));
+        _eTAs.Add(new ETA(estimatedArrival, minutesRemaining, stopId));
     }
 
     public void StopTracking()

@@ -89,14 +89,15 @@ using ChildrenPath.Platform.Assignments.Application.CommandServices;
 using ChildrenPath.Platform.Assignments.Application.QueryServices;
 using ChildrenPath.Platform.Assignments.Application.Internal.CommandServices;
 using ChildrenPath.Platform.Assignments.Application.Internal.QueryServices;
-
+using ChildrenPath.Platform.Dashboard.Application.Internal.QueryServices;
+using ChildrenPath.Platform.Dashboard.Application.QueryServices;
 using ChildrenPath.Platform.Drivers.Domain.Repositories;
 using ChildrenPath.Platform.Drivers.Infrastructure.Persistence.EntityFrameworkCore.Repositories;
 using ChildrenPath.Platform.Drivers.Application.CommandServices;
 using ChildrenPath.Platform.Drivers.Application.QueryServices;
 using ChildrenPath.Platform.Drivers.Application.Internal.CommandServices;
 using ChildrenPath.Platform.Drivers.Application.Internal.QueryServices;
-
+using ChildrenPath.Platform.Iam.Domain.Model.Aggregates;
 using ChildrenPath.Platform.Subscriptions.Domain.Repositories;
 using ChildrenPath.Platform.Subscriptions.Infrastructure.Persistence.EntityFrameworkCore.Repositories;
 using ChildrenPath.Platform.Subscriptions.Application.CommandServices;
@@ -250,6 +251,8 @@ builder.Services.AddScoped<IProfileQueryService, ProfileQueryService>();
 builder.Services.AddScoped<IAssignmentRepository, AssignmentRepository>();
 builder.Services.AddScoped<IAssignmentCommandService, AssignmentCommandService>();
 builder.Services.AddScoped<IAssignmentQueryService, AssignmentQueryService>();
+builder.Services.AddScoped<IAssignmentDashboardQueryService, AssignmentDashboardQueryService>();
+
 
 // Subscriptions Bounded Context
 builder.Services.AddScoped<IPlanRepository, PlanRepository>();
@@ -260,12 +263,30 @@ builder.Services.AddScoped<ISubscriptionCommandService, SubscriptionCommandServi
 builder.Services.AddScoped<ISubscriptionQueryService, SubscriptionQueryService>();
 
 builder.Services.AddScoped<IDashboardRepository, DashboardRepository>();
+builder.Services.AddScoped<IDashboardQueryService, DashboardQueryService>();
 
 // ==========================================
 // 2. CONSTRUCCIÓN DE LA APP
 // ==========================================
 var app = builder.Build();
 
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+
+    app.MapScalarApiReference(options =>
+    {
+        options.WithTitle("Children Path API Reference")
+            .WithTheme(ScalarTheme.Moon);
+    });
+
+    // ── Seed de datos para desarrollo ──
+    using var scope = app.Services.CreateScope();
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await SeedData.InitializeAsync(db);
+}
+
+/*
 // ==========================================
 // 3. PIPELINE DE HTTP (MIDDLEWARES)
 // ==========================================
@@ -279,7 +300,7 @@ if (app.Environment.IsDevelopment())
             .WithTheme(ScalarTheme.Moon);
     });
 }
-
+*/
 app.UseCors("AllowVueApp");
 
 app.UseAuthorization();
