@@ -233,9 +233,9 @@ builder.Services.AddScoped<IAnalyticsDashboardQueryService, AnalyticsDashboardQu
 
 // Attendance Bounded Context
 builder.Services.AddScoped<IAttendanceRepository, AttendanceRepository>();
-builder.Services.AddScoped<IAttendanceCommandService, AttendanceCommandService>();
 builder.Services.AddScoped<IAttendanceQueryService, AttendanceQueryService>();
-
+builder.Services.AddScoped<IAttendanceCommandService, AttendanceCommandService>();
+builder.Services.AddScoped<IAttendanceDashboardQueryService, AttendanceDashboardQueryService>();
 // Tracking Bounded Context
 builder.Services.AddScoped<ITrackingSessionRepository, TrackingSessionRepository>();
 builder.Services.AddScoped<ITrackingCommandService, TrackingCommandService>();
