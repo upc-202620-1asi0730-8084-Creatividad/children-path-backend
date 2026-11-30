@@ -41,7 +41,13 @@ using ChildrenPath.Platform.Iam.Domain.Model.Aggregates;
 using ChildrenPath.Platform.Iam.Domain.Model.ValueObjects;
 using ChildrenPath.Platform.Profiles.Domain.Model.Aggregates;
 using ChildrenPath.Platform.Profiles.Domain.Model.Entities;
+using ChildrenPath.Platform.Routes.Domain.Model.Aggregate;
+using ChildrenPath.Platform.Routes.Domain.Model.Entities;
+using ChildrenPath.Platform.Routes.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
 using ChildrenPath.Platform.Tracking.Domain.Model.ValueObjects;
+using ChildrenPath.Platform.Incidents.Domain.Model.Aggregate;
+using ChildrenPath.Platform.Incidents.Domain.Model.Entities;
+using ChildrenPath.Platform.Incidents.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
 using AttendanceEntity = ChildrenPath.Platform.Attendance.Domain.Model.Aggregate.Attendance;
 
 namespace ChildrenPath.Platform.Shared.Infrastructure;
@@ -109,6 +115,14 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     
     // Users DbSet
     public DbSet<User> Users { get; set; }
+    
+    public DbSet<SchoolRoute> SchoolRoutes { get; set; }
+    public DbSet<RouteReview> RouteReviews { get; set; }
+    public DbSet<RouteActivity> RouteActivities { get; set; }
+    
+    public DbSet<Incident> Incidents { get; set; }
+    public DbSet<IncidentReview> IncidentReviews { get; set; }
+    public DbSet<IncidentActivity> IncidentActivities { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -150,6 +164,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         
         // Students
         modelBuilder.ApplyStudentsConfiguration();
+        
+        modelBuilder.ApplyRoutesConfiguration();
+        
+        modelBuilder.ApplyIncidentsConfiguration();
+
+
         
 // ============================
 // Profiles
