@@ -58,6 +58,8 @@ public static class SeedData
         await SeedAnalyticsAsync(db);
         await SeedAttendanceAsync(db);
         await SeedRoutesAsync(db);
+        await SeedIncidentsAsync(db);
+
     }
 
     // ==========================================

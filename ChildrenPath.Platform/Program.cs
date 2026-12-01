@@ -148,6 +148,7 @@ builder.Services.AddCors(options =>
                 "https://children-path-4d5c3.web.app",
                 "https://children-path-4d5c3.firebaseapp.com"
             )
+            .AllowAnyOrigin()
             .AllowAnyHeader()
             .AllowAnyMethod();
     });
@@ -288,41 +289,40 @@ builder.Services.AddScoped<IIncidentQueryService, IncidentQueryService>();
 // ==========================================
 var app = builder.Build();
 
-if (app.Environment.IsDevelopment())
+// ==========================================
+// 3. MIGRACIONES Y SEED (SIEMPRE)
+// ==========================================
+using (var scope = app.Services.CreateScope())
 {
-    app.MapOpenApi();
-
-    app.MapScalarApiReference(options =>
+    var services = scope.ServiceProvider;
+    try
     {
-        options.WithTitle("Children Path API Reference")
-            .WithTheme(ScalarTheme.Moon);
-    });
-
-    // ── Seed de datos para desarrollo ──
-    using var scope = app.Services.CreateScope();
-    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    await SeedData.InitializeAsync(db);
+        var context = services.GetRequiredService<AppDbContext>();
+        await context.Database.MigrateAsync(); 
+        await SeedData.InitializeAsync(context);
+    }
+    catch (Exception ex)
+    {
+        var logger = services.GetRequiredService<ILogger<Program>>();
+        logger.LogError(ex, "Ocurrió un error al migrar o sembrar la base de datos.");
+    }
 }
 
-/*
 // ==========================================
-// 3. PIPELINE DE HTTP (MIDDLEWARES)
+// 4. PIPELINE DE HTTP (MIDDLEWARES)
 // ==========================================
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
 
-    app.MapScalarApiReference(options =>
-    {
-        options.WithTitle("Children Path API Reference")
-            .WithTheme(ScalarTheme.Moon);
-    });
-}
-*/
+// Habilitamos Scalar/OpenAPI en TODOS los entornos (Desarrollo y Producción)
+// Al no usar .RequireAuthorization(), evitamos el error 500.
+app.MapOpenApi();
+app.MapScalarApiReference(options =>
+{
+    options.WithTitle("Children Path API Reference")
+        .WithTheme(ScalarTheme.Moon);
+});
+
 app.UseCors("AllowVueApp");
-
 app.UseAuthorization();
-
 app.MapControllers();
 
 app.Run();
